@@ -33,7 +33,9 @@
 
 Colexe Studio turns a single photograph into a numbered set of print-sized tiles. Configure the poster and paper dimensions, inspect the mosaic layout, and export individual JPEG tiles or a multi-page PDF.
 
-#<p align="center">
+#
+
+<p align="center">
   <img src="./public/brand/colexe-mosaic.svg" alt="Abstract lilac mosaic tile artwork" width="88%" />
 </p>
 
@@ -89,7 +91,7 @@ See [docs/architecture.md](./docs/architecture.md) for the target modular-monoli
 
 ### License and commercial use
 
-**Proprietary — All Rights Reserved. This is not an open-source project.** Viewing this public repository does not grant permission to run, copy, modify, redistribute, sublicense, integrate, or commercially deploy the software. All such use requires a separate written license signed by the rights holder. See the full [LICENSE](./LICENSE) before accessing or using the source code. Product names and printer trademarks belong to their respective owners; no affiliation or endorsement is implied.
+**Proprietary — All Rights Reserved. This is not an open-source project.** The license allows local installation, running, testing and private modifications for personal, non-commercial use. Redistribution, commercial use and public hosted services require separate written permission. See [LICENSE](./LICENSE) for details. Product names and printer trademarks belong to their respective owners; no affiliation or endorsement is implied.
 
 ---
 
@@ -145,7 +147,7 @@ npm run build
 
 ### Коммерческое использование
 
-Репозиторий распространяется как проприетарный исходный код. Сам факт доступа к репозиторию не предоставляет разрешения копировать, распространять, передавать по сублицензии или коммерчески развёртывать исходный код без отдельного письменного соглашения. Названия продуктов и товарные знаки производителей принтеров принадлежат их владельцам; проект не заявляет об их поддержке или аффилированности.
+Лицензия разрешает скачивание, локальный запуск, тестирование и личные некоммерческие изменения. Распространение исходников, коммерческое использование и публичный хостинг требуют отдельного письменного разрешения. Названия продуктов и товарные знаки производителей принтеров принадлежат их владельцам; проект не заявляет об их поддержке или аффилированности.
 
 ---
 
