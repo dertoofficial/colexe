@@ -1,0 +1,72 @@
+PROPRIETARY SOFTWARE LICENSE
+COLEXE STUDIO
+Version 1.0 — 25 December 2026
+
+Copyright (c) 2026 the Colexe Studio rights holder. All rights reserved.
+
+IMPORTANT: THIS IS NOT AN OPEN-SOURCE LICENSE.
+
+1. DEFINITIONS
+
+"Software" means the Colexe Studio source code, object code, application, interface, designs, documentation, assets, configuration, and any associated materials made available in this repository, including modified or derivative versions to the extent protected by applicable law.
+
+"Rights Holder" means the person or legal entity that owns or is authorized to license the Software.
+
+"You" means any individual or entity accessing, downloading, viewing, or otherwise interacting with the Software.
+
+2. OWNERSHIP
+
+The Software is proprietary and protected by copyright and other applicable intellectual-property laws. All rights not expressly granted in a separate written license signed by the Rights Holder are reserved.
+
+Making this repository public, or allowing you to view or download its contents, does not transfer ownership and does not grant any license or other permission to use the Software.
+
+3. NO LICENSE GRANT
+
+Unless and until You receive a separate written license signed by the Rights Holder, You are not permitted to:
+
+a. use, run, execute, deploy, host, or otherwise operate the Software, in whole or in part, for personal, internal, educational, research, testing, or commercial purposes;
+b. copy, reproduce, publish, distribute, transmit, sublicense, sell, rent, lease, lend, or make the Software available to any third party;
+c. modify, adapt, translate, merge, create derivative works from, or remove notices from the Software;
+d. incorporate the Software or any portion of it into another product, service, website, application, library, template, or dataset;
+e. use the Software to provide a service to third parties, including as a hosted, managed, or service-bureau offering;
+f. use the Software, its source code, or non-public materials to train, fine-tune, benchmark, or evaluate machine-learning or artificial-intelligence models, except where such restriction is not enforceable under applicable mandatory law;
+g. bypass, disable, or interfere with technical restrictions or access controls supplied with the Software; or
+h. represent that You are affiliated with, endorsed by, or authorized by the Rights Holder.
+
+4. LIMITED REPOSITORY ACCESS
+
+You may access this public repository solely to view its contents and assess whether to request a license, subject to the platform's applicable terms. This limited permission does not authorize execution, reuse, redistribution, modification, or production use of the Software.
+
+Any permissions necessarily granted by the hosting platform for its ordinary operation remain subject to that platform's terms and do not constitute a broader license from the Rights Holder.
+
+5. THIRD-PARTY MATERIALS
+
+Third-party components remain subject to their own license terms. This license does not replace, expand, or restrict rights that You may independently have under those third-party licenses. Product names and trademarks are the property of their respective owners. No affiliation, sponsorship, or endorsement is implied.
+
+6. DISCLAIMER OF WARRANTY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, OR AVAILABILITY.
+
+7. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE RIGHTS HOLDER SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR LOSS OF DATA, PROFITS, REVENUE, BUSINESS, GOODWILL, OR USE, ARISING OUT OF OR RELATING TO THE SOFTWARE or this notice, even if advised of the possibility of such damages.
+
+Nothing in this notice excludes or limits liability to the extent that such exclusion or limitation is prohibited by applicable law.
+
+8. TERMINATION AND ENFORCEMENT
+
+Any permission expressly granted under a separate written license may be suspended or terminated in accordance with that agreement. Unauthorized use may result in legal action and any remedies available under applicable law.
+
+9. REQUESTING A COMMERCIAL LICENSE
+
+To request permission for evaluation, development, distribution, integration, or commercial use, contact the Rights Holder through the contact channel published by the repository owner. No request is approved unless and until a written license is signed by the Rights Holder.
+
+10. GOVERNING LAW
+
+Any separate written license should identify the governing law and dispute-resolution forum. In the absence of such an agreement, applicable conflict-of-law rules and mandatory laws determine the rights and remedies available to the parties.
+
+11. ENTIRE NOTICE; SEVERABILITY
+
+If any provision of this notice is held unenforceable, it shall be limited to the minimum extent necessary, and the remaining provisions shall remain in effect. This notice does not waive any intellectual-property rights.
+
+END OF LICENSE
