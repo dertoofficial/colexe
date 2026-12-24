@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum ProjectStatus {
+  DRAFT
+  PROCESSING
+  READY
+  ARCHIVED
+}
+
+enum ExportStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+  EXPIRED
+}
+
+enum ExportFormat {
+  PDF
+  ZIP
+  JPEG
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  displayName String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  memberships WorkspaceMember[]
+  projects    Project[] @relation("ProjectCreator")
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  members   WorkspaceMember[]
+  projects  Project[]
+  profiles  PrinterProfile[]
+}
+
+model WorkspaceMember {
+  id          String        @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(EDITOR)
+  createdAt   DateTime      @default(now())
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId, role])
+}
+
+model Project {
+  id            String        @id @default(cuid())
+  workspaceId   String
+  createdById   String
+  name          String
+  status        ProjectStatus @default(DRAFT)
+  posterWidthMm Int
+  posterHeightMm Int
+  sourceAssetKey String?
+  revision      Int           @default(1)
+  settings      Json
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  workspace     Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdBy     User          @relation("ProjectCreator", fields: [createdById], references: [id])
+  exports       ExportJob[]
+
+  @@index([workspaceId, updatedAt])
+  @@index([createdById, createdAt])
+}
+
+model PrinterProfile {
+  id                String   @id @default(cuid())
+  workspaceId       String
+  name              String
+  manufacturer      String
+  model             String
+  paperWidthMm      Decimal  @db.Decimal(8, 3)
+  paperHeightMm     Decimal  @db.Decimal(8, 3)
+  printableWidthMm  Decimal? @db.Decimal(8, 3)
+  printableHeightMm Decimal? @db.Decimal(8, 3)
+  marginTopMm       Decimal  @default(0) @db.Decimal(8, 3)
+  marginRightMm     Decimal  @default(0) @db.Decimal(8, 3)
+  marginBottomMm    Decimal  @default(0) @db.Decimal(8, 3)
+  marginLeftMm      Decimal  @default(0) @db.Decimal(8, 3)
+  calibrationVersion Int     @default(0)
+  isVerified        Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  workspace         Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, manufacturer, model])
+}
+
+model ExportJob {
+  id             String       @id @default(cuid())
+  projectId      String
+  status         ExportStatus @default(QUEUED)
+  format         ExportFormat
+  idempotencyKey String       @unique
+  progress       Int          @default(0)
+  artifactKey    String?
+  errorCode      String?
+  errorMessage   String?
+  createdAt      DateTime     @default(now())
+  startedAt      DateTime?
+  completedAt    DateTime?
+  expiresAt      DateTime?
+  project        Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@index([status, createdAt])
+}
