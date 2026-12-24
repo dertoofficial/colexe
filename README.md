@@ -13,13 +13,14 @@
   <img alt="React" src="https://img.shields.io/badge/React-19-149eca?logo=react" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript" />
   <img alt="Tests" src="https://img.shields.io/badge/tests-Vitest-6e9f18?logo=vitest" />
-  <img alt="License" src="https://img.shields.io/badge/license-proprietary-9883b1" />
+  <img alt="License" src="https://img.shields.io/badge/license-proprietary%20%7C%20all%20rights%20reserved-9883b1" />
   <img alt="Status" src="https://img.shields.io/badge/status-browser--first%20MVP-6f657d" />
 </p>
 
 <p align="center">
   <a href="./README.ru.md">Русская документация</a> ·
-  <a href="./README.en.md">English documentation</a>
+  <a href="./README.en.md">English documentation</a> ·
+  <a href="./LICENSE">Proprietary License</a>
 </p>
 
 ---
@@ -78,9 +79,9 @@ The current product is a browser-first MVP. The Prisma schema and Docker Compose
 
 See [docs/architecture.md](./docs/architecture.md) for the target modular-monolith architecture and incremental delivery plan.
 
-### Commercial use
+### License and commercial use
 
-This repository is distributed as proprietary source code. No permission to copy, redistribute, sublicense or commercially deploy the source is granted by this repository unless a separate written agreement says otherwise. Product names and printer trademarks belong to their respective owners; no affiliation or endorsement is implied.
+**Proprietary — All Rights Reserved. This is not an open-source project.** Viewing this public repository does not grant permission to run, copy, modify, redistribute, sublicense, integrate, or commercially deploy the software. All such use requires a separate written license signed by the rights holder. See the full [LICENSE](./LICENSE) before accessing or using the source code. Product names and printer trademarks belong to their respective owners; no affiliation or endorsement is implied.
 
 ---
 
