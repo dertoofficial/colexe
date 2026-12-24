@@ -25,3 +25,108 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.
 /* Soft lilac accent system: restrained contrast, broad ambient glow, clear focus. */
 ::selection{background:#bda4d866;color:#fff}
 :focus-visible{outline:2px solid #cbb5df;outline-offset:3px}
+
+
+/* Colexe lilac identity — expanded accent pass */
+:root{
+  --lilac:#cbb5df;
+  --lilac-bright:#e3d3f0;
+  --lilac-deep:#9278aa;
+  --lilac-wash:#b99bd526;
+  --lilac-line:#b99bd55c;
+}
+.brand-mark{
+  font-size:0;
+  background:#211a2b url("/brand/colexe-mark.svg") center/cover no-repeat;
+  border:1px solid #d8c6eb66;
+  box-shadow:0 8px 28px #a987c744,0 0 0 5px #b99bd512;
+}
+.sidebar{
+  border-right-color:#665474;
+  background:
+    radial-gradient(ellipse at 8% 7%,#c7a6e34a 0,transparent 39%),
+    radial-gradient(ellipse at 100% 46%,#9d83b944 0,transparent 44%),
+    radial-gradient(ellipse at 35% 100%,#7e65912b 0,transparent 45%),
+    linear-gradient(155deg,#211a2c 0%,#14121d 50%,#0b0b12 100%);
+}
+.nav-item.active{
+  background:linear-gradient(105deg,#725d86 0%,#a68dbb 100%);
+  box-shadow:0 8px 26px #8c70a744,inset 0 1px #f4eafa55;
+}
+.export-top,.recalculate-button{
+  background:linear-gradient(110deg,#806992 0%,#b49ac9 100%);
+  box-shadow:0 8px 24px #9d7cb744,inset 0 1px #fff5;
+}
+.export-top:hover,.recalculate-button:hover{
+  filter:brightness(1.1);
+  box-shadow:0 10px 30px #b99bd555,inset 0 1px #fff7;
+}
+.tool-button.selected,.canvas-tool.active,.canvas-tool:hover{
+  background:linear-gradient(135deg,#4a3a5a,#78628e);
+  border-color:#bba2d1;
+  color:#fbf7ff;
+}
+.settings-panel{
+  border-color:#594765;
+  background:
+    radial-gradient(ellipse at 100% 0%,#a889c21a,transparent 38%),
+    linear-gradient(155deg,#1b1723,#111117);
+  box-shadow:0 18px 50px #0005,0 0 32px #9879b00b;
+}
+.panel-icon,.empty-icon,.sidebar-foot-mark{
+  background:linear-gradient(145deg,#594568,#33283f);
+  color:#eadcf6;
+  box-shadow:inset 0 1px #fff2,0 5px 18px #9b7db822;
+}
+.profile-dot,.connected i,.draft-status i{
+  background:#c7a8df;
+  box-shadow:0 0 12px #c7a8df99;
+}
+.segmented button.chosen{
+  background:linear-gradient(135deg,#645075,#8d76a4);
+  color:#fff;
+  box-shadow:0 3px 14px #9a7bbd44,inset 0 1px #fff3;
+}
+.text-action{color:#d8c3e9}
+.studio-input:focus{
+  border-color:#cdb5e2;
+  box-shadow:0 0 0 3px #c4a5df35,0 0 18px #a987c722;
+}
+.empty-canvas{
+  position:relative;
+  isolation:isolate;
+  border-color:#7d668f;
+  background:
+    linear-gradient(135deg,#17131fcf,#17131fdb),
+    url("/brand/colexe-mosaic.svg") center/cover no-repeat,
+    #17131f;
+  box-shadow:inset 0 0 90px #9b7db815,0 16px 55px #0004;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.empty-canvas:hover{
+  border-color:#c4a9dc;
+  box-shadow:inset 0 0 90px #b99bd526,0 18px 60px #0006,0 0 28px #a987c722;
+}
+.empty-canvas.dragging{
+  border-color:#e1c9f3;
+  background:
+    linear-gradient(135deg,#2a2038dd,#21192ddb),
+    url("/brand/colexe-mosaic.svg") center/cover no-repeat;
+}
+.mosaic-preview{
+  border-color:#cdb6df;
+  background:#cdb6df;
+  box-shadow:0 18px 65px #0009,0 0 35px #a987c71f;
+}
+.film-item{border-color:#765e89}
+.film-item:hover{border-color:#d2b9e7;box-shadow:0 0 16px #a987c733}
+.calibration-warning{
+  border-color:#796146;
+  box-shadow:inset 0 1px #fff1;
+}
+::selection{background:#c7a8df88;color:#fff}
+:focus-visible{outline-color:#e0c8f1}
+@media(prefers-reduced-motion:no-preference){
+  .brand-mark,.nav-item,.export-top,.recalculate-button,.empty-canvas{transition:all .22s ease}
+  .brand:hover .brand-mark{transform:translateY(-1px);box-shadow:0 10px 32px #a987c766}
+}
