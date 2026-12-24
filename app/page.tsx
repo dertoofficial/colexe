@@ -147,6 +147,19 @@ export default function HomePage() {
 
         <div className="workspace-grid">
           <section className="editor-column">
+            <div className="workspace-intro">
+              <div className="workspace-intro-copy">
+                <span className="workspace-eyebrow"><Sparkles size={12} /> CREATIVE WORKSPACE</span>
+                <h2>Превратите фотографию в большую историю.</h2>
+                <p>Соберите точную фотомозаику — от первого кадра до готовых листов для печати.</p>
+              </div>
+              <div className="workspace-intro-art" aria-hidden="true">
+                <span className="intro-tile intro-tile-one" />
+                <span className="intro-tile intro-tile-two" />
+                <span className="intro-tile intro-tile-three" />
+                <span className="intro-tile intro-tile-four" />
+              </div>
+            </div>
             <div className="editor-toolbar">
               <div className="tool-group">
                 <button className="tool-button selected"><SlidersHorizontal size={16} /> Выбор</button>
@@ -214,7 +227,7 @@ export default function HomePage() {
           </section>
 
           <aside className="settings-panel">
-            <div className="panel-title"><span className="panel-icon"><Settings2 size={19} /></span><div><strong>Параметры плаката</strong><small>Настройте будущую мозаику</small></div></div>
+            <div className="panel-title"><span className="panel-icon"><Settings2 size={19} /></span><div><strong>Параметры плаката</strong><small>Настройте будущую мозаику</small></div><span className="panel-premium-tag">STUDIO</span></div>
             <div className="settings-section">
               <label>Размер готового плаката <span className="unit-note">см</span></label>
               <div className="dimension-row">
