@@ -45,4 +45,4 @@ Image processing and export currently happen locally in the browser. No server-s
 This is a browser-first MVP. The Prisma schema and Docker Compose services are scaffolding; authentication, cloud storage, persistent projects and background workers are not connected to the UI yet. See [docs/architecture.md](./docs/architecture.md).
 
 ## Commercial status
-The source code is proprietary. This repository does not grant permission to copy, redistribute, sublicense or commercially deploy the source without a separate written agreement. Trademarks belong to their respective owners.
+The license permits downloading, local installation, running, testing and private modifications for personal, non-commercial use. Redistribution of source code or modified versions, commercial use and public hosting require separate written permission. Trademarks belong to their respective owners.
