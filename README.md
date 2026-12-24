@@ -13,7 +13,8 @@
   <img alt="React" src="https://img.shields.io/badge/React-19-149eca?logo=react" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript" />
   <img alt="Tests" src="https://img.shields.io/badge/tests-Vitest-6e9f18?logo=vitest" />
-  <img alt="License" src="https://img.shields.io/badge/license-proprietary-887d9c" />
+  <img alt="License" src="https://img.shields.io/badge/license-proprietary-9883b1" />
+  <img alt="Status" src="https://img.shields.io/badge/status-browser--first%20MVP-6f657d" />
 </p>
 
 <p align="center">
@@ -37,7 +38,11 @@ Colexe Studio turns a single photograph into a numbered set of print-sized tiles
 - JPEG tile and multi-page PDF export.
 - Responsive dark interface with a restrained graphite and lavender visual system.
 
-### Technology
+### Search keywords
+
+Photo mosaic maker, photo mosaic editor, poster tile splitter, printable photo tiles, photo poster printing, JPEG tile export, multi-page PDF print layout, compact photo printer, browser-based image processing, фотомозаика, редактор фотомозаики, разделить фото на листы, печать фотоплаката.
+
+## Technology
 
 Next.js App Router · React · TypeScript · Tailwind CSS v4 · Zod · jsPDF · Vitest · Prisma schema · PostgreSQL and Redis development scaffold.
 
