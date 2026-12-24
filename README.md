@@ -1,154 +1,158 @@
-# Colexe Studio
+<div align="center">
 
-<p align="center">
-  <img src="./public/brand/repo-cover.svg" alt="Colexe Studio — Photo Mosaic Workspace" width="100%" />
-</p>
+<img src="./public/brand/repo-cover.svg" alt="Colexe Studio — Photo Mosaic Workspace" width="100%" />
 
-**Photo mosaic preparation for compact photo printers.**  
-**Подготовка фотомозаик для компактных фотопринтеров.**
+# COLEXE STUDIO
 
-<p align="center">
-  <strong>Plan · Split · Preview · Print</strong><br/>
-  <sub>Планируйте · Разделяйте · Проверяйте · Печатайте</sub>
-</p>
+### One photo. A wall-sized story.
 
-<p align="center">
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-111111?logo=nextdotjs" />
-  <img alt="React" src="https://img.shields.io/badge/React-19-149eca?logo=react" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript" />
-  <img alt="Tests" src="https://img.shields.io/badge/tests-Vitest-6e9f18?logo=vitest" />
-  <img alt="License" src="https://img.shields.io/badge/license-proprietary%20%7C%20all%20rights%20reserved-9883b1" />
-  <img alt="Status" src="https://img.shields.io/badge/status-browser--first%20MVP-6f657d" />
-</p>
+**Turn a photograph into a carefully planned set of printable tiles.**
 
-<p align="center">
-  <a href="./README.ru.md">Русская документация</a> ·
-  <a href="./README.en.md">English documentation</a> ·
-  <a href="./LICENSE">Proprietary License</a>
-</p>
+[Русский](./README.ru.md) · [English](./README.en.md) · [License](./LICENSE) · [Architecture](./docs/architecture.md)
+
+<br/>
+
+<img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-17151F?logo=nextdotjs&logoColor=white" />
+<img alt="React 19" src="https://img.shields.io/badge/React-19-17151F?logo=react&logoColor=61DAFB" />
+<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-17151F?logo=typescript&logoColor=3178C6" />
+<img alt="Vitest" src="https://img.shields.io/badge/tests-Vitest-17151F?logo=vitest&logoColor=9BCE63" />
+<img alt="License" src="https://img.shields.io/badge/license-proprietary-BDA6D1" />
+
+<br/><br/>
+
+**PLAN** &nbsp;·&nbsp; **SPLIT** &nbsp;·&nbsp; **PREVIEW** &nbsp;·&nbsp; **PRINT**
+
+</div>
 
 ---
 
-## English
+## The idea
 
-Colexe Studio turns a single photograph into a numbered set of print-sized tiles. Configure the poster and paper dimensions, inspect the mosaic layout, and export individual JPEG tiles or a multi-page PDF.
+A compact photo printer is great for moments. Colexe Studio helps turn those small prints into something bigger.
 
-<p align="center">
-  <img src="./public/brand/colexe-mosaic.svg" alt="Abstract lilac mosaic tile artwork" width="88%" />
-</p>
+Choose a photograph, define the final poster size and the paper format, then let the editor calculate a numbered tile layout. Preview the result before exporting the pieces you need.
 
-## Product capabilities
+No complicated desktop publishing workflow. Just a photo, a layout, and a print plan.
 
-- Browser-local image processing for JPEG, PNG and WebP.
-- Automatic tile-grid calculation from poster and paper dimensions.
-- Portrait, landscape and automatic paper orientation.
-- Cover and contain image fitting.
-- Numbered tile preview and filmstrip.
-- JPEG tile and multi-page PDF export.
-- Responsive dark interface with a restrained graphite and lavender visual system.
+## The workspace
 
-### Search keywords
+<div align="center">
+  <img src="./public/brand/readme-product-preview.svg" alt="Colexe Studio workspace concept showing the mosaic preview, poster settings and export panel" width="100%" />
+  <sub>Product-interface illustration · Иллюстрация интерфейса продукта</sub>
+</div>
 
-Photo mosaic maker, photo mosaic editor, poster tile splitter, printable photo tiles, photo poster printing, JPEG tile export, multi-page PDF print layout, compact photo printer, browser-based image processing, фотомозаика, редактор фотомозаики, разделить фото на листы, печать фотоплаката.
+## From photo to poster
 
-## Technology
+<table>
+<tr>
+<td width="25%" valign="top">
 
-Next.js App Router · React · TypeScript · Tailwind CSS v4 · Zod · jsPDF · Vitest · Prisma schema · PostgreSQL and Redis development scaffold.
+**01 — Choose**
 
-### Quick start
+Bring in a JPEG, PNG or WebP image.
+
+</td>
+<td width="25%" valign="top">
+
+**02 — Configure**
+
+Set poster dimensions, paper size and orientation.
+
+</td>
+<td width="25%" valign="top">
+
+**03 — Inspect**
+
+Review the numbered grid and individual tiles.
+
+</td>
+<td width="25%" valign="top">
+
+**04 — Export**
+
+Save separate JPEG tiles or a multi-page PDF.
+
+</td>
+</tr>
+</table>
+
+## What it can do today
+
+- **Image input** — JPEG, PNG and WebP.
+- **Browser-local processing** — image decoding, tile generation and export currently happen in the browser.
+- **Automatic layout** — calculate rows and columns from poster and paper dimensions.
+- **Orientation control** — portrait, landscape or automatic paper orientation.
+- **Image fitting** — cover or contain.
+- **Tile inspection** — numbered mosaic preview and a thumbnail filmstrip.
+- **Print exports** — individual JPEG files and a multi-page PDF.
+- **Responsive workspace** — dark graphite surfaces with a restrained lavender accent system.
+
+## Run it locally
+
+You can download the repository and run the current MVP on your own machine for personal, non-commercial evaluation.
 
 ```bash
+git clone https://github.com/dertoofficial/colexe.git
+cd colexe
 npm install
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Quality checks
+### Useful commands
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
+npm run lint       # ESLint
+npm run typecheck  # TypeScript
+npm test           # Vitest
+npm run build      # Production build
 ```
 
-### Printer accuracy
+## Built with
 
-The 50 × 76 mm Xiaomi Mi Portable profile is a **preliminary nominal-media preset**, not a verified printable-area calibration. Actual margins, borderless behavior and driver scaling depend on the exact printer, media and print path. Always validate with a test sheet before producing a full poster.
+| Layer | Tools |
+|---|---|
+| Application | Next.js 15, React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Validation | Zod |
+| Print generation | jsPDF |
+| Tests | Vitest |
+| Infrastructure foundations | Prisma, PostgreSQL, Redis |
 
-### Privacy
+## A note on print accuracy
 
-Image decoding, tiling and export currently run in the browser. The application does not configure an image-upload API. Do not add secrets, private photographs, customer information or production credentials to the repository.
+The Xiaomi Mi Portable 50 × 76 mm profile is a **preliminary nominal-media preset**, not a verified printable-area calibration. Actual printable margins, borderless behavior and driver scaling vary by printer, paper and print path.
 
-### Architecture status
+Please make a test print and verify alignment before producing a full poster.
 
-The current product is a browser-first MVP. The Prisma schema and Docker Compose PostgreSQL/Redis services are development foundations; authentication, persistent project storage, object storage and background export workers are not yet connected to the UI.
+## Privacy by design — current implementation
 
-See [docs/architecture.md](./docs/architecture.md) for the target modular-monolith architecture and incremental delivery plan.
+Image decoding, tile processing and export currently run locally in the browser. The application does not currently configure a server-side photo-upload API.
 
-### License and commercial use
+This describes the current MVP implementation, not a promise about every future version. Avoid committing private photos, credentials, tokens or customer data.
 
-**Proprietary — All Rights Reserved. This is not an open-source project.** The license allows local installation, running, testing and private modifications for personal, non-commercial use. Redistribution, commercial use and public hosted services require separate written permission. See [LICENSE](./LICENSE) for details. Product names and printer trademarks belong to their respective owners; no affiliation or endorsement is implied.
+## Project status
+
+Colexe Studio is an evolving **browser-first MVP**. The Prisma schema and Docker Compose PostgreSQL/Redis services are development foundations; authentication, persistent projects, cloud object storage and background export workers are not yet integrated into the UI.
+
+The [architecture notes](./docs/architecture.md) describe the intended direction and incremental plan.
+
+## License
+
+**Proprietary · All rights reserved.**
+
+The [license](./LICENSE) permits local installation, running, testing and private modifications for personal, non-commercial use. Redistribution, commercial use and public hosted services require separate written permission. Third-party dependencies remain under their respective licenses.
 
 ---
 
-## Русский
+<div align="center">
 
-Colexe Studio превращает одну фотографию в пронумерованный набор листов для печати. Настройте размеры плаката и бумаги, проверьте раскладку мозаики и экспортируйте отдельные JPEG-фрагменты или многостраничный PDF.
+<img src="./public/brand/colexe-mark.svg" width="42" alt="Colexe mark" />
 
-### Возможности
+**Made for photos worth making bigger.**
 
-- Локальная обработка изображений в браузере: JPEG, PNG и WebP.
-- Автоматический расчёт сетки по размерам плаката и бумаги.
-- Вертикальная, горизонтальная и автоматическая ориентация.
-- Режимы заполнения «обрезать по размеру» и «вписать целиком».
-- Предпросмотр пронумерованных фрагментов и лента миниатюр.
-- Экспорт отдельных JPEG и многостраничного PDF.
-- Адаптивный тёмный интерфейс в графитовой и приглушённой лавандовой гамме.
+<sub>Colexe Studio · Plan a little. Print a lot.</sub>
 
-### Технологии
-
-Next.js App Router · React · TypeScript · Tailwind CSS v4 · Zod · jsPDF · Vitest · схема Prisma · заготовка инфраструктуры PostgreSQL и Redis.
-
-### Быстрый запуск
-
-```bash
-npm install
-npm run dev
-```
-
-Откройте [http://localhost:3000](http://localhost:3000).
-
-### Проверки качества
-
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
-
-### Точность печати
-
-Профиль Xiaomi Mi Portable с размером 50 × 76 мм — это **предварительная настройка номинального формата бумаги**, а не проверенная калибровка области печати. Реальные поля, печать без рамок и масштабирование зависят от конкретного принтера, бумаги и способа отправки на печать. Перед печатью всего плаката обязательно проверьте тестовый лист.
-
-### Конфиденциальность
-
-Декодирование фотографии, разделение на фрагменты и экспорт сейчас выполняются в браузере. API для загрузки фотографий на сервер не настроен. Не добавляйте в репозиторий секреты, личные фотографии, данные клиентов и рабочие учётные данные.
-
-### Статус архитектуры
-
-Сейчас это браузерный MVP. Схема Prisma и Docker Compose с PostgreSQL/Redis — заготовки для разработки; авторизация, постоянное хранение проектов, объектное хранилище и фоновые задачи экспорта ещё не подключены к интерфейсу.
-
-Целевая архитектура и план развития описаны в [docs/architecture.md](./docs/architecture.md).
-
-### Коммерческое использование
-
-Лицензия разрешает скачивание, локальный запуск, тестирование и личные некоммерческие изменения. Распространение исходников, коммерческое использование и публичный хостинг требуют отдельного письменного разрешения. Названия продуктов и товарные знаки производителей принтеров принадлежат их владельцам; проект не заявляет об их поддержке или аффилированности.
-
----
-
-<p align="center">
-  <sub>Built for careful print preparation · Создан для точной подготовки к печати</sub>
-</p>
+</div>
