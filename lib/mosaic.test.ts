@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateLayout } from "./mosaic";
+import { calculateLayout, getTileRasterSize, MAX_TOTAL_TILE_PIXELS } from "./mosaic";
 
 const defaults = {
   posterWidthCm: 30,
@@ -40,5 +40,28 @@ describe("calculateLayout", () => {
 
   it("honours a lower custom tile limit", () => {
     expect(() => calculateLayout({ ...defaults, maxTiles: 10 })).toThrow(/Слишком много фрагментов/);
+  });
+});
+
+describe("getTileRasterSize", () => {
+  it("keeps total exported tile pixels within the memory budget", () => {
+    const layout = calculateLayout({
+      ...defaults,
+      posterWidthCm: 200,
+      posterHeightCm: 200,
+      paperWidthMm: 10,
+      paperHeightMm: 200,
+      orientation: "landscape"
+    });
+    const size = getTileRasterSize(layout);
+    expect(size.width).toBeGreaterThan(0);
+    expect(size.height).toBeGreaterThan(0);
+    expect(size.width * size.height * layout.tileCount).toBeLessThanOrEqual(MAX_TOTAL_TILE_PIXELS);
+  });
+
+  it("preserves the paper aspect ratio", () => {
+    const layout = calculateLayout(defaults);
+    const size = getTileRasterSize(layout);
+    expect(size.width / size.height).toBeCloseTo(layout.paperWidthMm / layout.paperHeightMm, 2);
   });
 });
