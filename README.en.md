@@ -1,6 +1,6 @@
 # Colexe Studio — English documentation
 
-[Русская версия](./README.ru.md) · [Project overview](./README.md)
+[Русская версия](./README.ru.md) · [Project overview](./README.md) · [Proprietary License](./LICENSE)
 
 Colexe Studio converts a photograph into a numbered set of print-ready tiles for compact photo printers.
 
