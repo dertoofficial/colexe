@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+ <defs>
+  <linearGradient id="bg" x1="35" y1="12" x2="1120" y2="650" gradientUnits="userSpaceOnUse"><stop stop-color="#24202F"/><stop offset=".5" stop-color="#121119"/><stop offset="1" stop-color="#09090D"/></linearGradient>
+  <linearGradient id="tile" x1="740" y1="130" x2="1070" y2="510" gradientUnits="userSpaceOnUse"><stop stop-color="#E8DDF3"/><stop offset=".52" stop-color="#BDA6D1"/><stop offset="1" stop-color="#766087"/></linearGradient>
+  <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="65"/></filter>
+ </defs>
+ <rect width="1200" height="630" fill="url(#bg)"/>
+ <ellipse cx="265" cy="80" rx="360" ry="210" fill="#A987C7" opacity=".18" filter="url(#blur)"/>
+ <ellipse cx="1050" cy="580" rx="310" ry="180" fill="#8E75A8" opacity=".2" filter="url(#blur)"/>
+ <g transform="translate(780 115) rotate(8 175 180)">
+  <rect width="160" height="160" rx="20" fill="url(#tile)"/>
+  <rect x="174" width="160" height="160" rx="20" fill="#927BA8"/>
+  <rect y="174" width="160" height="160" rx="20" fill="#B59FCB"/>
+  <rect x="174" y="174" width="160" height="160" rx="20" fill="#4C3C5C" stroke="#D9C8E8" stroke-opacity=".5"/>
+  <path d="M18 116c42-61 91-69 124-28v54H18v-26Z" fill="#FFF" fill-opacity=".45"/>
+  <circle cx="110" cy="49" r="25" fill="#FFF" fill-opacity=".5"/>
+  <path d="M193 115c39-55 90-65 123-24v51H193v-27Z" fill="#FFF" fill-opacity=".24"/>
+  <circle cx="282" cy="49" r="24" fill="#FFF" fill-opacity=".32"/>
+  <path d="M18 290c40-55 87-65 124-25v55H18v-30Z" fill="#FFF" fill-opacity=".32"/>
+  <circle cx="110" cy="224" r="24" fill="#FFF" fill-opacity=".4"/>
+  <path d="M193 290c39-54 89-62 123-23v53H193v-30Z" fill="#DCCBEA" fill-opacity=".2"/>
+ </g>
+ <g transform="translate(86 142)">
+  <rect width="68" height="68" rx="20" fill="#BDA6D1"/>
+  <path d="M44 20c-13-8-29 1-29 14 0 13 16 22 29 14" stroke="#251D30" stroke-width="8" stroke-linecap="round"/>
+  <path d="M31 12v43M12 33h42" stroke="#F8F2FC" stroke-opacity=".5" stroke-width="2"/>
+  <text x="0" y="151" fill="#F8F5FC" font-family="Inter,Arial,sans-serif" font-size="66" font-weight="750" letter-spacing="-2">COLEXE STUDIO</text>
+  <text x="2" y="203" fill="#CDB9DE" font-family="Inter,Arial,sans-serif" font-size="25" letter-spacing="5">PHOTO MOSAIC WORKSPACE</text>
+  <text x="2" y="263" fill="#A9A2B5" font-family="Inter,Arial,sans-serif" font-size="21">Plan · Split · Preview · Print</text>
+ </g>
+ <path d="M88 552h1024" stroke="#C8B4DA" stroke-opacity=".24"/>
+ <text x="88" y="590" fill="#A99AB9" font-family="Inter,Arial,sans-serif" font-size="14" letter-spacing="3">BROWSER-FIRST PHOTO TILE EDITOR</text>
+</svg>
