@@ -33,8 +33,6 @@
 
 Colexe Studio turns a single photograph into a numbered set of print-sized tiles. Configure the poster and paper dimensions, inspect the mosaic layout, and export individual JPEG tiles or a multi-page PDF.
 
-#
-
 <p align="center">
   <img src="./public/brand/colexe-mosaic.svg" alt="Abstract lilac mosaic tile artwork" width="88%" />
 </p>
