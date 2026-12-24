@@ -80,8 +80,11 @@ export function splitImage(
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas недоступен в этом браузере.");
 
-  canvas.width = 2400;
-  canvas.height = Math.max(1, Math.round(2400 * layout.actualHeightCm / layout.actualWidthCm));
+  const targetWidth = 2400;
+  const targetHeight = Math.max(1, Math.round(targetWidth * layout.actualHeightCm / layout.actualWidthCm));
+  const pixelScale = Math.min(1, Math.sqrt(24_000_000 / (targetWidth * targetHeight)));
+  canvas.width = Math.max(1, Math.round(targetWidth * pixelScale));
+  canvas.height = Math.max(1, Math.round(targetHeight * pixelScale));
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
