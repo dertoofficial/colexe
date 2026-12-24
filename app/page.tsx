@@ -113,7 +113,7 @@ export default function HomePage() {
   return (
     <main className="studio-shell">
       <aside className="sidebar">
-        <a className="brand" href="#" aria-label="Colexe Studio home">
+        <a className="brand" href="/" aria-label="Colexe Studio home">
           <span className="brand-mark">C</span>
           <span><strong>COLEXE</strong><small>STUDIO</small></span>
         </a>
@@ -138,7 +138,7 @@ export default function HomePage() {
 
       <section className="app-main">
         <header className="topbar">
-          <div className="breadcrumbs"><span>Workspace</span><b>/</b><strong>Новая мозаика</strong></div>
+          <div className="breadcrumbs"><span>Workspace</span><b>/</b><h1 className="page-heading">Редактор фотомозаики</h1></div>
           <div className="top-actions">
             <span className="draft-status"><i /> Черновик <ChevronDown size={14} /></span>
             <button className="export-top" onClick={exportPdf} disabled={!tiles.length}><Download size={16} /> Экспорт <ChevronDown size={14} /></button>
