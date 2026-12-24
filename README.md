@@ -1,5 +1,9 @@
 # Colexe Studio
 
+<p align="center">
+  <img src="./public/brand/repo-cover.svg" alt="Colexe Studio — Photo Mosaic Workspace" width="100%" />
+</p>
+
 **Photo mosaic preparation for compact photo printers.**  
 **Подготовка фотомозаик для компактных фотопринтеров.**
 
@@ -29,7 +33,11 @@
 
 Colexe Studio turns a single photograph into a numbered set of print-sized tiles. Configure the poster and paper dimensions, inspect the mosaic layout, and export individual JPEG tiles or a multi-page PDF.
 
-### Product capabilities
+#<p align="center">
+  <img src="./public/brand/colexe-mosaic.svg" alt="Abstract lilac mosaic tile artwork" width="88%" />
+</p>
+
+## Product capabilities
 
 - Browser-local image processing for JPEG, PNG and WebP.
 - Automatic tile-grid calculation from poster and paper dimensions.
