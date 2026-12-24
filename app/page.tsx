@@ -114,7 +114,7 @@ export default function HomePage() {
     <main className="studio-shell">
       <aside className="sidebar">
         <a className="brand" href="/" aria-label="Colexe Studio home">
-          <span className="brand-mark">C</span>
+          <span className="brand-mark" aria-hidden="true" />
           <span><strong>COLEXE</strong><small>STUDIO</small></span>
         </a>
         <nav className="side-nav" aria-label="Главная навигация">
