@@ -1,7 +1,18 @@
-node_modules
-.next
-out
+node_modules/
+.next/
+out/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo
+*.pem
+.DS_Store
+
 .env*
 !.env.example
-coverage
-.DS_Store
+
+# Local database and generated assets
+prisma/*.db
+public/generated/
