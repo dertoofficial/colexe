@@ -1,13 +1,18 @@
+import { z } from "zod";
+
+const settingsSchema = z.object({ posterWidthCm:z.number().positive().max(500), posterHeightCm:z.number().positive().max(500), paperWidthMm:z.number().positive().max(200), paperHeightMm:z.number().positive().max(200), orientation:z.enum(["auto","portrait","landscape"]), fit:z.enum(["cover","contain"]), maxTiles:z.number().int().positive().max(1000).optional() });
+
 export type MosaicSettings = { posterWidthCm:number; posterHeightCm:number; paperWidthMm:number; paperHeightMm:number; orientation:"auto"|"portrait"|"landscape"; fit:"cover"|"contain"; maxTiles?:number };
 export type MosaicLayout = { columns:number; rows:number; paperWidthMm:number; paperHeightMm:number; actualWidthCm:number; actualHeightCm:number; tileCount:number };
 export type Tile = { index:number; row:number; column:number; dataUrl:string };
 export function calculateLayout(settings:MosaicSettings):MosaicLayout {
- const {posterWidthCm:w,posterHeightCm:h}=settings; let pw=settings.paperWidthMm,ph=settings.paperHeightMm;
+ const parsed=settingsSchema.safeParse(settings); if(!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Некорректные настройки.");
+ const {posterWidthCm:w,posterHeightCm:h}=parsed.data; let pw=parsed.data.paperWidthMm,ph=parsed.data.paperHeightMm;
  if(![w,h,pw,ph].every(Number.isFinite)||w<=0||h<=0||pw<=0||ph<=0) throw new Error("Все размеры должны быть положительными числами.");
- const portrait=settings.orientation==="portrait"||(settings.orientation==="auto"&&h>=w);
+ const portrait=parsed.data.orientation==="portrait"||(parsed.data.orientation==="auto"&&h>=w);
  if(portrait&&pw>ph||!portrait&&pw<ph)[pw,ph]=[ph,pw];
  const columns=Math.max(1,Math.ceil(w/(pw/10))),rows=Math.max(1,Math.ceil(h/(ph/10))),tileCount=columns*rows;
- if(tileCount>(settings.maxTiles??400)) throw new Error("Слишком много фрагментов. Уменьшите размер плаката или увеличьте размер бумаги.");
+ if(tileCount>(parsed.data.maxTiles??400)) throw new Error("Слишком много фрагментов. Уменьшите размер плаката или увеличьте размер бумаги.");
  return {columns,rows,paperWidthMm:pw,paperHeightMm:ph,actualWidthCm:columns*pw/10,actualHeightCm:rows*ph/10,tileCount};
 }
 export function splitImage(image:HTMLImageElement,settings:MosaicSettings,layout:MosaicLayout):Tile[] {
