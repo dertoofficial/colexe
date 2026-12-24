@@ -32,6 +32,18 @@ export type MosaicLayout = {
 
 export type Tile = { index: number; row: number; column: number; dataUrl: string };
 
+export const MAX_TOTAL_TILE_PIXELS = 80_000_000;
+const MAX_TILE_WIDTH = 1200;
+
+export function getTileRasterSize(layout: Pick<MosaicLayout, "paperWidthMm" | "paperHeightMm" | "tileCount">) {
+  const aspectRatio = layout.paperHeightMm / layout.paperWidthMm;
+  const pixelBudget = Math.max(1, Math.floor(MAX_TOTAL_TILE_PIXELS / layout.tileCount));
+  const width = Math.max(1, Math.min(MAX_TILE_WIDTH, Math.floor(Math.sqrt(pixelBudget / aspectRatio))));
+  const height = Math.max(1, Math.floor(width * aspectRatio));
+
+  return { width, height };
+}
+
 export function calculateLayout(settings: MosaicSettings): MosaicLayout {
   const parsed = settingsSchema.safeParse(settings);
   if (!parsed.success) {
@@ -103,8 +115,9 @@ export function splitImage(
       const x2 = Math.round((column + 1) * canvas.width / layout.columns);
       const y2 = Math.round((row + 1) * canvas.height / layout.rows);
       const tileCanvas = document.createElement("canvas");
-      tileCanvas.width = 1200;
-      tileCanvas.height = Math.max(1, Math.round(1200 * layout.paperHeightMm / layout.paperWidthMm));
+      const tileSize = getTileRasterSize(layout);
+      tileCanvas.width = tileSize.width;
+      tileCanvas.height = tileSize.height;
       const tileContext = tileCanvas.getContext("2d");
       if (!tileContext) throw new Error("Не удалось создать фрагмент.");
 
