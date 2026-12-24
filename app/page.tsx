@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import {
   ArrowDownToLine, Check, ChevronDown, Crop, Download, Eye, FileImage, FileText,
-  Grid2X2, Home, ImagePlus, Layers, Palette, Printer, Redo2, RotateCcw,
+  Grid2X2, Home, ImagePlus, Layers, Palette, Printer,
   Settings2, ShieldCheck, SlidersHorizontal, Sparkles, Upload, WandSparkles
 } from "lucide-react";
 import { jsPDF } from "jspdf";
@@ -33,6 +33,10 @@ export default function HomePage() {
 
   async function processFile(file?: File) {
     if (!file) return;
+    if (file.size > 25 * 1024 * 1024) {
+      setError("Файл слишком большой. Максимальный размер — 25 МБ.");
+      return;
+    }
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       setError("Поддерживаются JPG, PNG и WebP.");
       return;
@@ -47,6 +51,9 @@ export default function HomePage() {
         img.onerror = () => reject(new Error("Не удалось прочитать изображение."));
         img.src = url;
       });
+      if (img.naturalWidth * img.naturalHeight > 40_000_000) {
+        throw new Error("Изображение слишком большое для обработки в браузере (лимит 40 Мп).");
+      }
       const nextLayout = calculateLayout(settings);
       const nextTiles = splitImage(img, settings, nextLayout);
       setTiles(nextTiles);
@@ -112,7 +119,7 @@ export default function HomePage() {
         </a>
         <nav className="side-nav" aria-label="Главная навигация">
           {nav.map(({ label, icon: Icon, active }) => (
-            <button key={label} className={`nav-item ${active ? "active" : ""}`} type="button">
+            <button key={label} className={`nav-item ${active ? "active" : ""}`} type="button" disabled={!active} aria-current={active ? "page" : undefined}>
               <Icon size={18} strokeWidth={1.8} /><span>{label}</span>
             </button>
           ))}
@@ -134,8 +141,6 @@ export default function HomePage() {
           <div className="breadcrumbs"><span>Workspace</span><b>/</b><strong>Новая мозаика</strong></div>
           <div className="top-actions">
             <span className="draft-status"><i /> Черновик <ChevronDown size={14} /></span>
-            <button className="icon-button" aria-label="Отменить"><RotateCcw size={17} /></button>
-            <button className="icon-button" aria-label="Повторить"><Redo2 size={17} /></button>
             <button className="export-top" onClick={exportPdf} disabled={!tiles.length}><Download size={16} /> Экспорт <ChevronDown size={14} /></button>
           </div>
         </header>
@@ -190,7 +195,7 @@ export default function HomePage() {
                   <small>JPG · PNG · WEBP</small>
                 </button>
               )}
-              <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(event) => void processFile(event.target.files?.[0])} />
+              <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(event) => { void processFile(event.target.files?.[0]); event.currentTarget.value = ""; }} />
             </div>
 
             <div className="filmstrip">
