@@ -15,16 +15,18 @@ export const metadata: Metadata = {
     "печать фотоплаката", "мозаика из фотографий", "Xiaomi Mi Portable Photo Printer"
   ],
   category: "photo editing",
+  icons: { icon: "/brand/colexe-mark.svg", shortcut: "/brand/colexe-mark.svg" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     type: "website",
     title: "Colexe Studio — Photo Mosaic & Poster Tile Editor",
     description: "Turn one photo into a numbered print mosaic. Plan the poster, preview tiles, and export JPEG or PDF.",
     siteName: "Colexe Studio",
-    locale: "en_US"
+    locale: "en_US",
+    images: [{ url: "/brand/repo-cover.svg", width: 1200, height: 630, alt: "Colexe Studio photo mosaic editor" }]
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Colexe Studio — Photo Mosaic Editor",
     description: "Create, preview and export numbered photo mosaic tiles for compact photo printers."
   }
