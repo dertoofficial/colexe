@@ -1,7 +1,44 @@
-import { describe,expect,it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { calculateLayout } from "./mosaic";
-describe("calculateLayout",()=>{
- it("calculates portrait tiles for the default Xiaomi paper profile",()=>{const result=calculateLayout({posterWidthCm:30,posterHeightCm:45,paperWidthMm:50,paperHeightMm:76,orientation:"auto",fit:"cover"});expect(result.columns).toBe(6);expect(result.rows).toBe(6);expect(result.tileCount).toBe(36);});
- it("rotates the paper for landscape projects",()=>{const result=calculateLayout({posterWidthCm:45,posterHeightCm:30,paperWidthMm:50,paperHeightMm:76,orientation:"auto",fit:"cover"});expect(result.paperWidthMm).toBe(76);expect(result.paperHeightMm).toBe(50);});
- it("rejects invalid dimensions",()=>{expect(()=>calculateLayout({posterWidthCm:0,posterHeightCm:30,paperWidthMm:50,paperHeightMm:76,orientation:"auto",fit:"cover"})).toThrow();});
+
+const defaults = {
+  posterWidthCm: 30,
+  posterHeightCm: 45,
+  paperWidthMm: 50,
+  paperHeightMm: 76,
+  orientation: "auto" as const,
+  fit: "cover" as const
+};
+
+describe("calculateLayout", () => {
+  it("calculates the default portrait mosaic", () => {
+    const result = calculateLayout(defaults);
+    expect(result).toMatchObject({ columns: 6, rows: 6, tileCount: 36 });
+    expect(result.actualWidthCm).toBeCloseTo(30);
+    expect(result.actualHeightCm).toBeCloseTo(45.6);
+  });
+
+  it("rotates paper dimensions for landscape projects", () => {
+    const result = calculateLayout({ ...defaults, posterWidthCm: 45, posterHeightCm: 30 });
+    expect(result).toMatchObject({ paperWidthMm: 76, paperHeightMm: 50 });
+  });
+
+  it("honours an explicit portrait orientation", () => {
+    const result = calculateLayout({ ...defaults, posterWidthCm: 45, posterHeightCm: 30, orientation: "portrait" });
+    expect(result.paperWidthMm).toBe(50);
+    expect(result.paperHeightMm).toBe(76);
+  });
+
+  it("rejects invalid dimensions", () => {
+    expect(() => calculateLayout({ ...defaults, posterWidthCm: 0 })).toThrow();
+    expect(() => calculateLayout({ ...defaults, paperWidthMm: 201 })).toThrow();
+  });
+
+  it("rejects layouts that exceed the tile safety limit", () => {
+    expect(() => calculateLayout({ ...defaults, posterWidthCm: 500, posterHeightCm: 500 })).toThrow(/Слишком много фрагментов/);
+  });
+
+  it("honours a lower custom tile limit", () => {
+    expect(() => calculateLayout({ ...defaults, maxTiles: 10 })).toThrow(/Слишком много фрагментов/);
+  });
 });
