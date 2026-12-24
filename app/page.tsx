@@ -19,7 +19,6 @@ export default function HomePage() {
   const [settings, setSettings] = useState(defaults);
   const [tiles, setTiles] = useState<Tile[]>([]);
   const [layout, setLayout] = useState<MosaicLayout | null>(null);
-  const [imageName, setImageName] = useState("");
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -59,7 +58,6 @@ export default function HomePage() {
       const nextTiles = splitImage(img, settings, nextLayout);
       setTiles(nextTiles);
       setLayout(nextLayout);
-      setImageName(file.name);
       setSourceFile(file);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Неизвестная ошибка");
