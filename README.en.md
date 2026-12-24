@@ -14,6 +14,9 @@ Colexe Studio converts a photograph into a numbered set of print-ready tiles for
 - Numbered tile preview.
 - Individual JPEG and multi-page PDF export.
 
+## Search keywords
+Photo mosaic maker, photo mosaic editor, poster tile splitter, printable photo tiles, photo poster printing, JPEG tile export, multi-page PDF print layout, compact photo printer, browser-based image processing.
+
 ## Technology
 Next.js 15, React 19, TypeScript, Tailwind CSS v4, Zod, jsPDF and Vitest. Prisma, PostgreSQL and Redis are included as infrastructure scaffolding.
 
