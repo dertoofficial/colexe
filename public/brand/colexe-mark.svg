@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="10" y1="8" x2="84" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9DDF4"/><stop offset=".52" stop-color="#BFA8D5"/><stop offset="1" stop-color="#806A98"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="15" y1="12" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2E8FB" stop-opacity=".95"/><stop offset="1" stop-color="#9B7DB8" stop-opacity=".15"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="88" height="88" rx="27" fill="#17141F" stroke="#CDB7E1" stroke-opacity=".42"/>
+  <rect x="17" y="17" width="27" height="27" rx="8" fill="url(#tile)"/>
+  <rect x="49" y="17" width="30" height="27" rx="8" fill="#8F79A7"/>
+  <rect x="17" y="49" width="27" height="30" rx="8" fill="#A994BE"/>
+  <path d="M57 49h14a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H57a8 8 0 0 1-8-8V57a8 8 0 0 1 8-8Z" fill="url(#glow)"/>
+  <path d="M62 57c-7 0-11 4-11 11s4 11 11 11c4 0 7-1 9-4l-5-4c-1 2-2 2-4 2-3 0-5-2-5-5s2-5 5-5c2 0 3 1 4 2l5-4c-2-3-5-4-9-4Z" fill="#211A2B"/>
+</svg>
