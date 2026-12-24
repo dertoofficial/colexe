@@ -1,20 +1,40 @@
-# Colexe
+# Colexe — Photo Mosaic Studio
 
-Colexe is a browser-based photo mosaic maker for Xiaomi Mi Portable Photo Printer.
+A modular Next.js application for preparing large photo mosaics from pocket-printer-sized photo tiles.
 
-## Features
-- Upload JPG, PNG, or WebP images.
-- Choose the desired poster dimensions in centimeters.
-- Automatically calculate the number of photo tiles from the selected paper dimensions.
-- Preview the numbered tile grid.
-- Export a multi-page PDF or individual JPEG tiles.
-- Image processing runs locally in the browser.
+## Stack
+- Next.js App Router + React + TypeScript
+- Tailwind CSS v4
+- Isolated typed domain layer for mosaic calculation
+- jsPDF for multi-page PDF export at configured paper dimensions
+- Lucide icons and Vitest domain tests
 
-## Run
-Open `index.html` in a modern browser. PDF export loads jsPDF from a CDN, so an internet connection is needed for that feature.
+## Run locally
 
-## Printer defaults
-The initial profile uses 50 × 76 mm photo paper, with editable dimensions. Confirm the exact printer model and its printable area before relying on physical-size accuracy. Borderless printing and actual output dimensions can vary by printer/app settings.
+```bash
+npm install
+npm run dev
+```
 
-## Print tips
-Print the PDF at 100% / actual size, with page scaling disabled. Verify the first sheet's dimensions before printing the full set.
+Open http://localhost:3000.
+
+## Quality checks
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm test
+```
+
+## Printer profile
+The editable default paper profile is 50 × 76 mm, intended as a starting point for Xiaomi Mi Portable Photo Printer. Exact printable area, margins, firmware and driver scaling must be validated with a physical test print. Printer-driver calibration is not yet implemented.
+
+## Architecture
+- `app/`: routes, layout and global design system.
+- `lib/mosaic.ts`: deterministic layout calculation and browser canvas tiling.
+- Client-side processing: uploaded images stay in the browser; no image upload API is configured.
+- PDF export: each tile is placed on a custom-size PDF page matching configured paper dimensions.
+
+## Deployment
+Deploy as a Node.js Next.js app on Vercel or another Next.js-compatible host. Use `npm run build`.
