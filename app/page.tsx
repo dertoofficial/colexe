@@ -6,7 +6,7 @@ import { calculateLayout, splitImage, type MosaicLayout, type MosaicSettings, ty
 const defaults:MosaicSettings={posterWidthCm:30,posterHeightCm:45,paperWidthMm:50,paperHeightMm:76,orientation:"auto",fit:"cover"};
 export default function Home(){
  const [settings,setSettings]=useState(defaults),[tiles,setTiles]=useState<Tile[]>([]),[layout,setLayout]=useState<MosaicLayout|null>(null),[imageName,setImageName]=useState(""),[sourceFile,setSourceFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[drag,setDrag]=useState(false);
- const fileRef=useRef<HTMLInputElement>(null);
+ const fileRef=useRef<HTMLInputElement>(null);\n const preview=tiles.slice(0,36);
  function patch<K extends keyof MosaicSettings>(key:K,value:MosaicSettings[K]){setSettings(s=>({...s,[key]:value}));}
  async function processFile(file?:File){if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)){setError("Поддерживаются JPG, PNG и WebP.");return;}setBusy(true);setError("");try{const url=URL.createObjectURL(file),img=new Image();await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error("Не удалось прочитать изображение."));img.src=url;});const next=calculateLayout(settings),parts=splitImage(img,settings,next);URL.revokeObjectURL(url);setTiles(parts);setLayout(next);setImageName(file.name);setSourceFile(file);}catch(e){setError(e instanceof Error?e.message:"Неизвестная ошибка");}finally{setBusy(false);}}
  function recalculate(){if(!sourceFile){setError("Сначала загрузите фотографию.");return;}processFile(sourceFile);}
