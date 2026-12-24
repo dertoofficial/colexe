@@ -1,6 +1,6 @@
 # Colexe Studio — документация на русском
 
-[English version](./README.en.md) · [Общий обзор](./README.md)
+[English version](./README.en.md) · [Общий обзор](./README.md) · [Лицензия](./LICENSE)
 
 Colexe Studio превращает одну фотографию в пронумерованный набор листов для печати на компактном фотопринтере.
 
