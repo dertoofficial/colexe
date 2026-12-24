@@ -1,27 +1,264 @@
 "use client";
+
 import { useRef, useState } from "react";
-import { ArrowDownToLine, ChevronDown, FileImage, FileText, ImagePlus, Printer, Settings2, ShieldCheck, Sparkles, Upload } from "lucide-react";
+import {
+  ArrowDownToLine, Check, ChevronDown, Crop, Download, Eye, FileImage, FileText,
+  Grid2X2, Home, ImagePlus, Layers, Palette, Printer, Redo2, RotateCcw,
+  Settings2, ShieldCheck, SlidersHorizontal, Sparkles, Upload, WandSparkles
+} from "lucide-react";
 import { jsPDF } from "jspdf";
 import { calculateLayout, splitImage, type MosaicLayout, type MosaicSettings, type Tile } from "@/lib/mosaic";
-const defaults:MosaicSettings={posterWidthCm:30,posterHeightCm:45,paperWidthMm:50,paperHeightMm:76,orientation:"auto",fit:"cover"};
-export default function Home(){
- const [settings,setSettings]=useState(defaults),[tiles,setTiles]=useState<Tile[]>([]),[layout,setLayout]=useState<MosaicLayout|null>(null),[imageName,setImageName]=useState(""),[sourceFile,setSourceFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[drag,setDrag]=useState(false);
- const fileRef=useRef<HTMLInputElement>(null);\n const preview=tiles.slice(0,36);
- function patch<K extends keyof MosaicSettings>(key:K,value:MosaicSettings[K]){setSettings(s=>({...s,[key]:value}));}
- async function processFile(file?:File){if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)){setError("Поддерживаются JPG, PNG и WebP.");return;}setBusy(true);setError("");try{const url=URL.createObjectURL(file),img=new Image();await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error("Не удалось прочитать изображение."));img.src=url;});const next=calculateLayout(settings),parts=splitImage(img,settings,next);URL.revokeObjectURL(url);setTiles(parts);setLayout(next);setImageName(file.name);setSourceFile(file);}catch(e){setError(e instanceof Error?e.message:"Неизвестная ошибка");}finally{setBusy(false);}}
- function recalculate(){if(!sourceFile){setError("Сначала загрузите фотографию.");return;}processFile(sourceFile);}
- async function exportPdf(){if(!layout||!tiles.length)return;const doc=new jsPDF({orientation:layout.paperWidthMm>layout.paperHeightMm?"landscape":"portrait",unit:"mm",format:[layout.paperWidthMm,layout.paperHeightMm],compress:true});tiles.forEach((tile,i)=>{if(i)doc.addPage([layout.paperWidthMm,layout.paperHeightMm],layout.paperWidthMm>layout.paperHeightMm?"landscape":"portrait");doc.addImage(tile.dataUrl,"JPEG",0,0,layout.paperWidthMm,layout.paperHeightMm,undefined,"FAST");});doc.save("colexe-photo-mosaic.pdf");}
- function exportImages(){tiles.forEach(tile=>{const a=document.createElement("a");a.href=tile.dataUrl;a.download="tile-"+String(tile.index).padStart(3,"0")+".jpg";a.click();});}
- return <main className="min-h-screen"><header className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-6 md:px-10"><div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-[#c7f36b] text-lg font-black text-[#17200c]">C.</div><div><div className="text-xl font-black tracking-[-.06em]">colexe</div><div className="text-[10px] uppercase tracking-[.2em] text-[#99a69d]">Photo mosaic studio</div></div></div><div className="hidden items-center gap-2 rounded-full border border-[#29332d] px-3 py-2 text-xs text-[#99a69d] sm:flex"><span className="h-2 w-2 rounded-full bg-[#c7f36b]"/>Local processing · Beta</div></header>
- <section className="mx-auto grid max-w-[1440px] gap-6 px-4 pb-14 md:px-10 lg:grid-cols-[390px_minmax(0,1fr)]"><aside className="glass h-fit rounded-[22px] p-5 md:p-6"><div className="mb-5"><div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#c7f36b]"><Sparkles size={13}/> Print workflow</div><h1 className="text-[32px] font-black leading-[1.05] tracking-[-.055em]">Большое фото.<br/>Маленькие отпечатки.</h1><p className="mt-3 text-sm leading-6 text-[#99a69d]">Подготовь фотомозаику для карманного принтера. Colexe рассчитает сетку и соберёт страницы для печати.</p></div>
- <button className={`dropzone flex w-full flex-col items-center justify-center gap-2 p-6 text-center ${drag?"border-[#c7f36b]":""}`} onClick={()=>fileRef.current?.click()} onDragOver={e=>{e.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);processFile(e.dataTransfer.files[0]);}}><input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={e=>processFile(e.target.files?.[0])}/><div className="grid h-11 w-11 place-items-center rounded-xl bg-[#c7f36b1c] text-[#c7f36b]"><ImagePlus size={21}/></div><span className="text-sm font-bold">{imageName||"Перетащите фото или выберите файл"}</span><span className="text-xs text-[#99a69d]">JPG · PNG · WEBP</span></button>
- <div className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[.13em] text-[#c7f36b]"><Settings2 size={14}/> Параметры проекта</div><div className="mt-4"><label className="mb-2 block text-xs font-semibold text-[#dce4dc]">Размер готового плаката</label><div className="grid grid-cols-2 gap-3"><div><input className="field" type="number" min="5" max="500" step=".5" value={settings.posterWidthCm} onChange={e=>patch("posterWidthCm",Number(e.target.value))}/><span className="mt-1 block text-[10px] text-[#99a69d]">Ширина · см</span></div><div><input className="field" type="number" min="5" max="500" step=".5" value={settings.posterHeightCm} onChange={e=>patch("posterHeightCm",Number(e.target.value))}/><span className="mt-1 block text-[10px] text-[#99a69d]">Высота · см</span></div></div></div>
- <div className="mt-4"><label className="mb-2 block text-xs font-semibold text-[#dce4dc]">Бумага принтера</label><div className="grid grid-cols-2 gap-3"><div><input className="field" type="number" min="10" max="200" value={settings.paperWidthMm} onChange={e=>patch("paperWidthMm",Number(e.target.value))}/><span className="mt-1 block text-[10px] text-[#99a69d]">Ширина · мм</span></div><div><input className="field" type="number" min="10" max="200" value={settings.paperHeightMm} onChange={e=>patch("paperHeightMm",Number(e.target.value))}/><span className="mt-1 block text-[10px] text-[#99a69d]">Высота · мм</span></div></div><p className="mt-2 text-[10px] leading-4 text-[#99a69d]">Стартовый профиль Xiaomi Mi Portable Photo Printer: 50 × 76 мм. Размеры можно изменить.</p></div>
- <div className="mt-4"><label className="mb-2 block text-xs font-semibold text-[#dce4dc]">Ориентация листа</label><select className="field" value={settings.orientation} onChange={e=>patch("orientation",e.target.value as MosaicSettings["orientation"])}><option value="auto">Автоматически</option><option value="portrait">Вертикальная</option><option value="landscape">Горизонтальная</option></select></div>
- <div className="mt-4"><label className="mb-2 block text-xs font-semibold text-[#dce4dc]">Масштабирование фото</label><select className="field" value={settings.fit} onChange={e=>patch("fit",e.target.value as MosaicSettings["fit"])}><option value="cover">Заполнить всю мозаику · обрезать края</option><option value="contain">Вписать целиком · белые поля</option></select></div>
- <button className="primary mt-6 flex w-full items-center justify-center gap-2" disabled={busy||!imageName} onClick={recalculate}>{busy?"Обрабатываем…":<>Пересчитать параметры <ChevronDown size={16}/></>}</button>{error&&<p className="mt-3 rounded-lg border border-red-900/60 bg-red-950/30 p-3 text-xs text-red-200">{error}</p>}
- <div className="mt-5 flex items-start gap-2 rounded-xl border border-[#29332d] bg-[#0c100e] p-3 text-[11px] leading-5 text-[#99a69d]"><ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#c7f36b]"/>Фотографии обрабатываются прямо в браузере и не загружаются на сервер.</div></aside>
- <section className="glass min-h-[680px] rounded-[22px] p-5 md:p-7"><div className="flex flex-wrap items-start justify-between gap-4"><div><div className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#c7f36b]">Workspace / Preview</div><h2 className="text-2xl font-black tracking-[-.04em]">Предпросмотр проекта</h2><p className="mt-1 text-sm text-[#99a69d]">{layout?"Мозаика рассчитана и готова к экспорту.":"Загрузите изображение, чтобы увидеть будущую раскладку."}</p></div><div className="rounded-full border border-[#29332d] px-3 py-1.5 text-[11px] text-[#99a69d]">{layout?"● Calculated":"○ Waiting for image"}</div></div>
- {!layout?<div className="mt-7 grid min-h-[500px] place-items-center rounded-2xl border border-dashed border-[#29332d] bg-[#0c100e] p-8 text-center"><div><div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-[#c7f36b12] text-[#c7f36b]"><Upload size={27}/></div><h3 className="font-bold">Здесь появится фотомозаика</h3><p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#99a69d]">Выберите фотографию слева. Сетка будет рассчитана по размеру плаката и листа принтера.</p></div></div>:<><div className="mt-6 grid grid-cols-3 gap-3"><div className="stat"><strong>{layout.tileCount}</strong><span>Фрагментов</span></div><div className="stat"><strong>{layout.columns} × {layout.rows}</strong><span>Колонки × ряды</span></div><div className="stat"><strong>{layout.actualWidthCm.toFixed(1)} × {layout.actualHeightCm.toFixed(1)}</strong><span>Размер · см</span></div></div><div className="mt-5 overflow-auto rounded-2xl border border-[#29332d] bg-[#0b0e0c] p-4"><div className="mx-auto grid max-w-[760px] gap-1" style={{gridTemplateColumns:`repeat(${layout.columns},minmax(0,1fr))`}}>{preview.map(tile=><div key={tile.index} className="tile" style={{aspectRatio:`${layout.paperWidthMm}/${layout.paperHeightMm}`}}><img src={tile.dataUrl} alt={`Фрагмент ${tile.index}`}/><span>{String(tile.index).padStart(2,"0")}</span></div>)}</div>{tiles.length>36&&<p className="mt-3 text-center text-xs text-[#99a69d]">Показаны первые 36 из {tiles.length} фрагментов. В экспорт попадут все.</p>}</div><div className="mt-4 flex flex-wrap items-center justify-between gap-3"><p className="max-w-lg text-xs leading-5 text-[#99a69d]">Листы печатаются по одному фрагменту на страницу. Для точного размера используйте масштаб 100% и отключите подгонку к странице.</p><div className="flex gap-2"><button className="secondary flex items-center gap-2 text-sm" onClick={exportImages}><FileImage size={15}/> JPG</button><button className="primary flex items-center gap-2 text-sm" onClick={exportPdf}><FileText size={15}/> Скачать PDF <ArrowDownToLine size={15}/></button></div></div></>}
- <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#29332d] pt-5 text-[10px] text-[#718078]"><span className="flex items-center gap-1"><Printer size={12}/> Xiaomi pocket printer profile · editable</span><span>COLEXE STUDIO · 0.2.0</span></div></section></section></main>;
+
+const defaults: MosaicSettings = {
+  posterWidthCm: 30, posterHeightCm: 45, paperWidthMm: 50, paperHeightMm: 76,
+  orientation: "auto", fit: "cover"
+};
+
+export default function HomePage() {
+  const [settings, setSettings] = useState(defaults);
+  const [tiles, setTiles] = useState<Tile[]>([]);
+  const [layout, setLayout] = useState<MosaicLayout | null>(null);
+  const [imageName, setImageName] = useState("");
+  const [sourceFile, setSourceFile] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [drag, setDrag] = useState(false);
+  const [activeTool, setActiveTool] = useState("grid");
+  const fileRef = useRef<HTMLInputElement>(null);
+  const preview = tiles.slice(0, 36);
+
+  function patch<K extends keyof MosaicSettings>(key: K, value: MosaicSettings[K]) {
+    setSettings((current) => ({ ...current, [key]: value }));
+  }
+
+  async function processFile(file?: File) {
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Поддерживаются JPG, PNG и WebP.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("Не удалось прочитать изображение."));
+        img.src = url;
+      });
+      const nextLayout = calculateLayout(settings);
+      const nextTiles = splitImage(img, settings, nextLayout);
+      setTiles(nextTiles);
+      setLayout(nextLayout);
+      setImageName(file.name);
+      setSourceFile(file);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Неизвестная ошибка");
+    } finally {
+      URL.revokeObjectURL(url);
+      setBusy(false);
+    }
+  }
+
+  function recalculate() {
+    if (!sourceFile) {
+      setError("Сначала загрузите фотографию.");
+      return;
+    }
+    void processFile(sourceFile);
+  }
+
+  function exportPdf() {
+    if (!layout || !tiles.length) return;
+    const landscape = layout.paperWidthMm > layout.paperHeightMm;
+    const doc = new jsPDF({
+      orientation: landscape ? "landscape" : "portrait",
+      unit: "mm",
+      format: [layout.paperWidthMm, layout.paperHeightMm],
+      compress: true
+    });
+    tiles.forEach((tile, index) => {
+      if (index) doc.addPage([layout.paperWidthMm, layout.paperHeightMm], landscape ? "landscape" : "portrait");
+      doc.addImage(tile.dataUrl, "JPEG", 0, 0, layout.paperWidthMm, layout.paperHeightMm, undefined, "FAST");
+    });
+    doc.save("colexe-photo-mosaic.pdf");
+  }
+
+  function exportImages() {
+    tiles.forEach((tile) => {
+      const anchor = document.createElement("a");
+      anchor.href = tile.dataUrl;
+      anchor.download = `colexe-tile-${String(tile.index).padStart(3, "0")}.jpg`;
+      anchor.click();
+    });
+  }
+
+  const nav = [
+    { label: "Проекты", icon: Home },
+    { label: "Новая мозаика", icon: ImagePlus, active: true },
+    { label: "Шаблоны", icon: Grid2X2 },
+    { label: "Профили печати", icon: Printer },
+    { label: "Экспорт", icon: Download },
+    { label: "Настройки", icon: Settings2 }
+  ];
+
+  return (
+    <main className="studio-shell">
+      <aside className="sidebar">
+        <a className="brand" href="#" aria-label="Colexe Studio home">
+          <span className="brand-mark">C</span>
+          <span><strong>COLEXE</strong><small>STUDIO</small></span>
+        </a>
+        <nav className="side-nav" aria-label="Главная навигация">
+          {nav.map(({ label, icon: Icon, active }) => (
+            <button key={label} className={`nav-item ${active ? "active" : ""}`} type="button">
+              <Icon size={18} strokeWidth={1.8} /><span>{label}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-printer">
+          <div className="printer-visual"><Printer size={34} strokeWidth={1.25} /></div>
+          <strong>Xiaomi Mi Portable</strong>
+          <span>Photo Printer</span>
+          <div className="connected"><i /> Профиль выбран</div>
+        </div>
+        <div className="sidebar-foot">
+          <span className="sidebar-foot-mark">✦</span>
+          <div><strong>Colexe Studio</strong><small>Рабочее пространство</small></div>
+        </div>
+      </aside>
+
+      <section className="app-main">
+        <header className="topbar">
+          <div className="breadcrumbs"><span>Workspace</span><b>/</b><strong>Новая мозаика</strong></div>
+          <div className="top-actions">
+            <span className="draft-status"><i /> Черновик <ChevronDown size={14} /></span>
+            <button className="icon-button" aria-label="Отменить"><RotateCcw size={17} /></button>
+            <button className="icon-button" aria-label="Повторить"><Redo2 size={17} /></button>
+            <button className="export-top" onClick={exportPdf} disabled={!tiles.length}><Download size={16} /> Экспорт <ChevronDown size={14} /></button>
+          </div>
+        </header>
+
+        <div className="workspace-grid">
+          <section className="editor-column">
+            <div className="editor-toolbar">
+              <div className="tool-group">
+                <button className="tool-button selected"><SlidersHorizontal size={16} /> Выбор</button>
+                <button className="tool-button" onClick={() => setActiveTool("crop")}><Crop size={16} /> Кадрирование</button>
+                <button className="tool-button" onClick={() => setActiveTool("adjust")}><WandSparkles size={16} /> Коррекция</button>
+                <button className="tool-button" onClick={() => setActiveTool("preview")}><Eye size={16} /> Просмотр</button>
+              </div>
+              <span className="zoom-label">100% <ChevronDown size={13} /></span>
+            </div>
+
+            <div className="canvas-stage">
+              <div className="canvas-tools">
+                {[
+                  { id: "layers", icon: Layers, label: "Слои" },
+                  { id: "grid", icon: Grid2X2, label: "Сетка" },
+                  { id: "palette", icon: Palette, label: "Цвет" },
+                  { id: "fit", icon: Crop, label: "Размер" },
+                  { id: "adjust", icon: SlidersHorizontal, label: "Настройки" }
+                ].map(({ id, icon: Icon, label }) => (
+                  <button key={id} className={activeTool === id ? "canvas-tool active" : "canvas-tool"} onClick={() => setActiveTool(id)} aria-label={label}>
+                    <Icon size={18} />
+                  </button>
+                ))}
+              </div>
+              {layout && tiles.length ? (
+                <div className="mosaic-preview" style={{ gridTemplateColumns: `repeat(${layout.columns}, minmax(0, 1fr))` }}>
+                  {preview.map((tile) => (
+                    <div className="mosaic-tile" key={tile.index} style={{ aspectRatio: `${layout.paperWidthMm}/${layout.paperHeightMm}` }}>
+                      <img src={tile.dataUrl} alt={`Фрагмент ${tile.index}`} />
+                      <span>{String(tile.index).padStart(2, "0")}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <button
+                  className={`empty-canvas ${drag ? "dragging" : ""}`}
+                  onClick={() => fileRef.current?.click()}
+                  onDragOver={(event) => { event.preventDefault(); setDrag(true); }}
+                  onDragLeave={() => setDrag(false)}
+                  onDrop={(event) => { event.preventDefault(); setDrag(false); void processFile(event.dataTransfer.files[0]); }}
+                  type="button"
+                >
+                  <span className="empty-icon"><Upload size={27} /></span>
+                  <strong>Загрузите фотографию</strong>
+                  <span>Перетащите файл сюда или нажмите, чтобы выбрать</span>
+                  <small>JPG · PNG · WEBP</small>
+                </button>
+              )}
+              <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(event) => void processFile(event.target.files?.[0])} />
+            </div>
+
+            <div className="filmstrip">
+              <div className="filmstrip-heading"><strong>Фрагменты</strong><span>{layout ? `${layout.tileCount} листов` : "Предпросмотр появится здесь"}</span></div>
+              <div className="filmstrip-items">
+                {preview.length ? preview.slice(0, 12).map((tile) => (
+                  <div className="film-item" key={tile.index}><img src={tile.dataUrl} alt="" /><span>{String(tile.index).padStart(2, "0")}</span></div>
+                )) : <div className="filmstrip-empty">Загрузите фото, чтобы увидеть отдельные листы</div>}
+              </div>
+            </div>
+            <div className="statusbar">
+              <span><Check size={14} /> Обработка выполняется локально</span>
+              <span><ShieldCheck size={14} /> Фото не отправляется на сервер</span>
+              <span className="status-ready">{layout ? "Макет готов к экспорту" : "Ожидание изображения"}</span>
+            </div>
+          </section>
+
+          <aside className="settings-panel">
+            <div className="panel-title"><span className="panel-icon"><Settings2 size={19} /></span><div><strong>Параметры плаката</strong><small>Настройте будущую мозаику</small></div></div>
+            <div className="settings-section">
+              <label>Размер готового плаката <span className="unit-note">см</span></label>
+              <div className="dimension-row">
+                <input className="studio-input" type="number" min="5" max="500" step=".5" value={settings.posterWidthCm} onChange={(e) => patch("posterWidthCm", Number(e.target.value))} aria-label="Ширина плаката в сантиметрах" />
+                <span>×</span>
+                <input className="studio-input" type="number" min="5" max="500" step=".5" value={settings.posterHeightCm} onChange={(e) => patch("posterHeightCm", Number(e.target.value))} aria-label="Высота плаката в сантиметрах" />
+              </div>
+            </div>
+            <div className="settings-section">
+              <label><Printer size={15} /> Профиль принтера</label>
+              <div className="profile-select"><span className="profile-dot" /> Xiaomi Mi Portable Photo Printer <ChevronDown size={15} /></div>
+              <small className="field-hint">Профиль предварительный — точная область печати требует калибровки.</small>
+            </div>
+            <div className="settings-section">
+              <label><FileImage size={15} /> Размер бумаги</label>
+              <div className="dimension-row">
+                <input className="studio-input" type="number" min="10" max="200" value={settings.paperWidthMm} onChange={(e) => patch("paperWidthMm", Number(e.target.value))} aria-label="Ширина бумаги в миллиметрах" />
+                <span>×</span>
+                <input className="studio-input" type="number" min="10" max="200" value={settings.paperHeightMm} onChange={(e) => patch("paperHeightMm", Number(e.target.value))} aria-label="Высота бумаги в миллиметрах" />
+              </div>
+              <small className="field-hint">Миллиметры · начальное значение 50 × 76</small>
+            </div>
+            <div className="settings-section">
+              <label>Ориентация</label>
+              <div className="segmented">
+                <button className={settings.orientation !== "landscape" ? "chosen" : ""} onClick={() => patch("orientation", "portrait")}>Вертикальная</button>
+                <button className={settings.orientation === "landscape" ? "chosen" : ""} onClick={() => patch("orientation", "landscape")}>Горизонтальная</button>
+              </div>
+              <button className="text-action" onClick={() => patch("orientation", "auto")}>Автоматически</button>
+            </div>
+            <div className="settings-section">
+              <label>Заполнение фотографии</label>
+              <select className="studio-input full-input" value={settings.fit} onChange={(e) => patch("fit", e.target.value as MosaicSettings["fit"])}>
+                <option value="cover">Заполнить всю сетку</option>
+                <option value="contain">Вписать целиком</option>
+              </select>
+            </div>
+            <div className="layout-summary">
+              <div><Grid2X2 size={17} /><span>Расчётная сетка</span><strong>{layout ? `${layout.columns} × ${layout.rows}` : "—"}</strong></div>
+              <div><ImagePlus size={17} /><span>Количество листов</span><strong>{layout ? layout.tileCount : "—"}</strong></div>
+              <div><Crop size={17} /><span>Итоговый размер</span><strong>{layout ? `${layout.actualWidthCm.toFixed(1)} × ${layout.actualHeightCm.toFixed(1)} см` : "—"}</strong></div>
+            </div>
+            <div className="calibration-warning"><Sparkles size={16} /><span>Фактические поля печати могут отличаться. Перед большим тиражом проверьте тестовый лист.</span></div>
+            <button className="recalculate-button" onClick={recalculate} disabled={!sourceFile || busy}>{busy ? "Обработка…" : "Пересчитать мозаику"}</button>
+            {error && <p className="error-message">{error}</p>}
+            {layout && <div className="export-actions"><button onClick={exportImages}><FileImage size={15} /> JPG</button><button onClick={exportPdf}><FileText size={15} /> PDF <ArrowDownToLine size={14} /></button></div>}
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
 }
