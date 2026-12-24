@@ -48,7 +48,7 @@ describe("getTileRasterSize", () => {
     const layout = calculateLayout({
       ...defaults,
       posterWidthCm: 200,
-      posterHeightCm: 200,
+      posterHeightCm: 20,
       paperWidthMm: 10,
       paperHeightMm: 200,
       orientation: "landscape"
